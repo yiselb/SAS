@@ -1,0 +1,113 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* writes a small sample of the housing file next to the script */
+5          filename boston 'housing.data';
+6          data _null_;
+7            file boston;
+8            input;
+9            put _infile_;
+10           datalines;
+131        ;
+132        run;
+NOTE: Writing to fileref boston (/tmp/work/r_42a9d5b6a3f6479485a533fe2c5acc37/housing.data)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133
+134        /*2 - a & 2 - b*/
+135        FILENAME boston 'housing.data';
+136        DATA housing_dataset Train Test;
+137        	INFILE boston;
+138        	INPUT CRIM ZN INDUS CHAS NOX RM AGE DIS RAD TAX PTRATIO B LSTAT MEDV;
+139        	n=_n_;
+140        	IF MEDV=50 OR RM=8.780 THEN delete;
+141        	IF n <=354 THEN output Train;
+142        	ELSE IF n>354 THEN output test;
+143        RUN;
+NOTE: Reading from fileref boston (housing.data)
+
+NOTE: 100 records were read from the infile BOSTON.
+NOTE: The data set WORK.HOUSING_DATASET has 0 observations and 15 variables.
+NOTE: The data set WORK.TRAIN has 98 observations and 15 variables.
+NOTE: The data set WORK.TEST has 0 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144        DATA housing_dataset1;
+145        	INFILE boston;
+146        	INPUT INPUT CRIM ZN INDUS CHAS NOX RM AGE DIS RAD TAX PTRATIO B LSTAT MEDV;
+147        	IF MEDV=50 OR RM=8.780 THEN delete;
+148        RUN;
+NOTE: Reading from fileref boston (housing.data)
+
+NOTE: 100 records were read from the infile BOSTON.
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.HOUSING_DATASET1 has 50 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+149        PROC print data=housing_dataset1;
+150        RUN;
+
+NOTE: There were 50 observations read from the data set WORK.HOUSING_DATASET1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151        PROC print data=housing_dataset;
+152        RUN;
+NOTE: No observations in data set WORK.HOUSING_DATASET.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153        PROC print DATA=Train;
+154        Title "Train";
+155        RUN;
+
+NOTE: There were 98 observations read from the data set WORK.TRAIN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        PROC print DATA=Test;
+157        Title "Test";
+158        RUN;
+NOTE: No observations in data set WORK.TEST.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+159        /*3 - a*/
+160        PROC ANOVA data=housing_dataset1;
+161        Class CHAS RAD;
+162        MODEL MEDV = CHAS RAD CHAS*RAD;
+163        RUN;
+164        /*3 - b*/
+165        PROC GLM data=housing_dataset1 plots=diagnostics;
+NOTE: PROCEDURE ANOVA used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+166        Class CHAS RAD;
+167        MODEL MEDV = CHAS RAD CHAS*RAD;
+168        RUN;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+

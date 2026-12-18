@@ -1,0 +1,42 @@
+                                                   The Jenner System               03:49 Friday, December 18, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: MEDV                                                
+
+                                         Number of Observations Read        98
+                                         Number of Observations Used        98
+
+                                                 Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares    Square   F Value    Pr > F
+                          ---------------  --------  ----------  --------  --------  --------
+                          Model                  13  1074.13398  82.62569      7.28    <.0001
+                          Error                  84   953.46775  11.35081                    
+                          Corrected Total        97  2027.60173                              
+
+                               Root MSE             3.36910    R-Square            0.5298
+                               Dependent Mean      21.59082    Adj R-Sq            0.4570
+                               Coeff Var           15.60430
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                             Variable         DF    Estimate     Error   t Value  Pr > |t|
+                             ---------  --------  ----------  --------  --------  --------
+                             Intercept         1     8.14299   5.37394      1.52    0.1335
+                             CRIM              1     0.04194   0.06092      0.69    0.4930
+                             ZN                1    -0.00891   0.02371     -0.38    0.7082
+                             INDUS             1     0.01255   0.05318      0.24    0.8140
+                             CHAS              1     3.30213   1.59717      2.07    0.0418
+                             NOX               1    -1.83922   2.55425     -0.72    0.4735
+                             RM                1     2.60403   0.34607      7.52    <.0001
+                             AGE               1    -0.00390   0.01446     -0.27    0.7878
+                             DIS               1     0.02680   0.14095      0.19    0.8496
+                             RAD               1    -0.07986   0.06157     -1.30    0.1982
+                             TAX               1  0.00093647   0.00231      0.41    0.6863
+                             PTRATIO           1     0.06498   0.13117      0.50    0.6216
+                             B                 1    -0.00837   0.01324     -0.63    0.5289
+                             LSTAT             1    -0.03748   0.04111     -0.91    0.3645
+

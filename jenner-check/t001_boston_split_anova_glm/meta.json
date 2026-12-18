@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_boston_split_anova_glm",
+  "source_file": "code.sas",
+  "source_blob_sha": "5fb92100230c9287af9733950c2922c9587de966",
+  "source_commit": "0a6d710c8ca900909415e633f1596f084e5740b5",
+  "notes": "Boston housing analysis from code.sas; FILENAME path made relative and a 120-row mock housing.data written by autoexec; analysis statements unchanged."
+}

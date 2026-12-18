@@ -1,0 +1,19 @@
+/*2 - a & 2 - b*/
+FILENAME boston 'housing.data';
+DATA housing_dataset Train Test;
+	INFILE boston;
+	INPUT CRIM ZN INDUS CHAS NOX RM AGE DIS RAD TAX PTRATIO B LSTAT MEDV;
+	n=_n_;
+	IF MEDV=50 OR RM=8.780 THEN delete;
+	IF n <=354 THEN output Train;
+	ELSE IF n>354 THEN output test;
+RUN;
+DATA housing_dataset1;
+	INFILE boston;
+	INPUT INPUT CRIM ZN INDUS CHAS NOX RM AGE DIS RAD TAX PTRATIO B LSTAT MEDV;
+	IF MEDV=50 OR RM=8.780 THEN delete;
+RUN;
+/*4 - b*/
+PROC REG DATA=Train;
+MODEL MEDV=CRIM ZN INDUS CHAS NOX RM AGE DIS RAD TAX PTRATIO B LSTAT;
+RUN;
