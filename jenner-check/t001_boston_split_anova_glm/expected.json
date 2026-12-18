@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T03:49:27.592348Z",
+  "_captured_run_id": "r_42a9d5b6a3f6479485a533fe2c5acc37",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.HOUSING_DATASET has 0 observations and 15 variables.",
+    "NOTE: The data set WORK.TRAIN has 98 observations and 15 variables.",
+    "NOTE: The data set WORK.TEST has 0 observations and 15 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
